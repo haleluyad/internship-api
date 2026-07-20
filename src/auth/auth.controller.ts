@@ -1,7 +1,9 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
 
@@ -10,10 +12,10 @@ export class AuthController {
   ) {}
 
   @Post('login')
+  @ApiOperation({
+  summary: 'Admin login and receive JWT token',
+})
   async login(@Body() loginDto: LoginDto) {
-
-    console.log('loginDto =', loginDto);
-
     const admin = await this.authService.validateUser(
       loginDto.email,
       loginDto.password,

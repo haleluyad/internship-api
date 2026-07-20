@@ -45,6 +45,7 @@ lerna-debug.log*
 # Database files
 dev.db
 prisma/dev.db
+prisma/*.db
 *.db
 
 # Prisma generated files

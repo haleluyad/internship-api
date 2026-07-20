@@ -9,17 +9,20 @@ import { JwtStrategy } from './jwt.strategy';
 @Module({
   imports: [
     PrismaModule,
-    JwtModule.register({
-      secret: 'secretKey',
-      signOptions: {
-        expiresIn: '1d',
-      },
+    PassportModule,
+    JwtModule.registerAsync({
+      useFactory: () => ({
+        secret: process.env.JWT_SECRET,
+        signOptions: {
+          expiresIn: '1d',
+        },
+      }),
     }),
   ],
   controllers: [AuthController],
   providers: [
-     AuthService,
-     JwtStrategy,
+    AuthService,
+    JwtStrategy,
   ],
 })
 export class AuthModule {}

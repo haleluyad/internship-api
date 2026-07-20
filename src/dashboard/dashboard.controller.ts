@@ -1,13 +1,24 @@
 import { Controller, Get, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { DashboardService } from './dashboard.service';
 
+@ApiTags('Dashboard')
+@ApiBearerAuth()
 @Controller('dashboard')
 export class DashboardController {
 
-@UseGuards(JwtAuthGuard)
-@Get()
+  constructor(
+    private dashboardService: DashboardService,
+  ) {}
+
+  @UseGuards(JwtAuthGuard)
+  @Get()
+  @ApiOperation({
+    summary: 'Get applicant statistics dashboard',
+  })
   getDashboard() {
-    return 'Dashboard';
+    return this.dashboardService.getDashboardStats();
   }
 
 }
