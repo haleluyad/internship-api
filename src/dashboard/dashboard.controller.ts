@@ -7,18 +7,12 @@ import { DashboardService } from './dashboard.service';
 @ApiBearerAuth()
 @Controller('dashboard')
 export class DashboardController {
-
-  constructor(
-    private dashboardService: DashboardService,
-  ) {}
+  constructor(private dashboardService: DashboardService) {}
 
   @UseGuards(JwtAuthGuard)
-  @Get()
-  @ApiOperation({
-    summary: 'Get applicant statistics dashboard',
-  })
+  @Get('summary')
+  @ApiOperation({ summary: 'Get applicant statistics dashboard' })
   getDashboard() {
     return this.dashboardService.getDashboardStats();
   }
-
 }

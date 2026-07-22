@@ -11,19 +11,20 @@ const prisma = new PrismaClient({
 });
 
 async function main() {
-  const hashedPassword = await bcrypt.hash(
-    'password123',
-    10,
-  );
+  const hashedPassword = await bcrypt.hash('password123', 10);
 
-  const admin = await prisma.admin.create({
-    data: {
+  const admin = await prisma.admin.upsert({
+    where: {
+      email: 'admin@example.com',
+    },
+    update: {},
+    create: {
       email: 'admin@example.com',
       password: hashedPassword,
     },
   });
 
-  console.log('Admin created:', admin.email);
+  console.log('Admin ready:', admin.email);
 }
 
 main()

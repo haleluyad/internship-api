@@ -6,7 +6,10 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalPipes(
-    new ValidationPipe(),
+    new ValidationPipe({
+    whitelist: true,
+    transform: true,
+  }),
   );
   const config = new DocumentBuilder()
     .setTitle('Internship Applicant Management API')

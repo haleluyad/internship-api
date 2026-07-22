@@ -1,4 +1,14 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Post,
+  Get,
+  Req,
+  UseGuards,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { JwtAuthGuard } from './jwt-auth.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
@@ -22,11 +32,20 @@ export class AuthController {
     );
 
     if (!admin) {
-      return {
-        message: 'Invalid email or password',
-      };
-    }
+  throw new UnauthorizedException(
+    'Invalid email or password',
+  );
+}
 
    return this.authService.login(admin);
   }
+  @UseGuards(JwtAuthGuard)
+@ApiBearerAuth()
+@Get('me')
+@ApiOperation({
+  summary: 'Get current authenticated admin',
+})
+me(@Req() req: any) {
+  return req.user;
+}
 }

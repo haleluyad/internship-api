@@ -3,12 +3,9 @@ import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class DashboardService {
-  constructor(
-    private prisma: PrismaService,
-  ) {}
+  constructor(private prisma: PrismaService) {}
 
   async getDashboardStats() {
-
     const totalApplicants = await this.prisma.applicant.count({
       where: {
         deletedAt: null,
@@ -18,6 +15,13 @@ export class DashboardService {
     const pending = await this.prisma.applicant.count({
       where: {
         status: 'Pending',
+        deletedAt: null,
+      },
+    });
+
+    const shortlisted = await this.prisma.applicant.count({
+      where: {
+        status: 'Shortlisted',
         deletedAt: null,
       },
     });
@@ -39,6 +43,7 @@ export class DashboardService {
     return {
       totalApplicants,
       pending,
+      shortlisted,
       accepted,
       rejected,
     };
